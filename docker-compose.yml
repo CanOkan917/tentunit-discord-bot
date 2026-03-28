@@ -1,0 +1,12 @@
+services:
+  bot:
+    build: .
+    container_name: tentunit-discord-bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DB_DIR: ${DB_DIR:-/app/data}
+    volumes:
+      - ${HOST_DB_DIR:-./docker-data}:/app/data
+      - ${HOST_LOG_DIR:-./logs}:/app/logs
